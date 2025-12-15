@@ -1,0 +1,90 @@
+import sys from PyQt6.QtWidgets import ( QApplication, QMainWindow, QWidget, QLabel, QLineEdit, QComboBox, QCheckBox, QPushButton, QTableWidget, QTableWidgetItem, QHBoxLayout, QVBoxLayout, QStatusBar ) from PyQt6.QtCore import Qt
+
+class MovieCatalog(QMainWindow): def init(self): super().init() self.setWindowTitle("Каталог фильмов") self.resize(800, 500)
+
+self.setStatusBar(QStatusBar())
+
+    central_widget = QWidget()
+    self.setCentralWidget(central_widget)
+
+    main_layout = QHBoxLayout()
+    central_widget.setLayout(main_layout)
+
+    # Левая панель
+    left_layout = QVBoxLayout()
+
+    self.name_input = QLineEdit()
+    self.director_input = QLineEdit()
+    self.year_input = QLineEdit()
+
+    self.genre_box = QComboBox()
+    self.genre_box.addItems(["Боевик", "Комедия", "Драма", "Фантастика"])
+
+    self.watched_box = QCheckBox("Просмотрено")
+
+    left_layout.addWidget(QLabel("Название фильма"))
+    left_layout.addWidget(self.name_input)
+
+    left_layout.addWidget(QLabel("Режиссёр"))
+    left_layout.addWidget(self.director_input)
+
+    left_layout.addWidget(QLabel("Год выпуска"))
+    left_layout.addWidget(self.year_input)
+
+    left_layout.addWidget(QLabel("Жанр"))
+    left_layout.addWidget(self.genre_box)
+
+    left_layout.addWidget(self.watched_box)
+
+    self.add_btn = QPushButton("Добавить")
+    self.clear_btn = QPushButton("Очистить")
+    self.exit_btn = QPushButton("Выход")
+
+    left_layout.addWidget(self.add_btn)
+    left_layout.addWidget(self.clear_btn)
+    left_layout.addWidget(self.exit_btn)
+    left_layout.addStretch()
+
+    # Правая часть — таблица
+    self.table = QTableWidget(0, 5)
+    self.table.setHorizontalHeaderLabels([
+        "Название", "Режиссёр", "Год", "Жанр", "Просмотрено"
+    ])
+    self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+
+    main_layout.addLayout(left_layout, 1)
+    main_layout.addWidget(self.table, 2)
+
+    # Сигналы
+    self.add_btn.clicked.connect(self.add_movie)
+    self.clear_btn.clicked.connect(self.clear_fields)
+    self.exit_btn.clicked.connect(self.close)
+
+def add_movie(self):
+    row = self.table.rowCount()
+    self.table.insertRow(row)
+
+    watched_text = "Да" if self.watched_box.isChecked() else "Нет"
+
+    values = [
+        self.name_input.text(),
+        self.director_input.text(),
+        self.year_input.text(),
+        self.genre_box.currentText(),
+        watched_text
+    ]
+
+    for col, value in enumerate(values):
+        self.table.setItem(row, col, QTableWidgetItem(value))
+
+    self.statusBar().showMessage("Фильм добавлен")
+    self.clear_fields()
+
+def clear_fields(self):
+    self.name_input.clear()
+    self.director_input.clear()
+    self.year_input.clear()
+    self.genre_box.setCurrentIndex(0)
+    self.watched_box.setChecked(False)
+
+if name == 'main': app = QApplication(sys.argv) window = MovieCatalog() window.show() sys.exit(app.exec())
